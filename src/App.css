@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace, sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* NICEPAGE RESPONSIVE SWITCHER */
+.device-switcher-bar {
+  width: 100%;
+  background-color: #000000;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  border-bottom: 2px solid #ff4757;
+}
+
+.switcher-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff4757;
+}
+
+.switcher-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.switcher-buttons button {
+  background: #1a1a1a;
+  color: #aaa;
+  border: 1px solid #333;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.switcher-buttons button:hover, .switcher-buttons button.active {
+  background: #ff4757;
+  color: white;
+  border-color: #ff4757;
+}
+
+.current-mode {
+  font-size: 12px;
+  background: #222;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+/* PREVIEW WINDOW */
+.preview-window {
+  background: #181818;
+  margin: 20px 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+  transition: width 0.5s ease, min-height 0.5s ease;
+  overflow-x: hidden;
+}
+
+.preview-window.desktop {
+  width: 100%;
+  min-height: calc(100vh - 65px);
+}
+
+.preview-window.tablet {
+  width: 768px;
+  min-height: 1024px;
+  border: 10px solid #222;
+  border-radius: 10px;
+}
+
+.preview-window.mobile {
+  width: 415px;
+  min-height: 850px;
+  border: 14px solid #222;
+  border-radius: 25px;
+}
+
+/* SITE LAYOUT */
+.shop-site {
+  width: 100%;
+}
+
+.shop-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  background-color: #0d0d0d;
+}
+
+.shop-logo {
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+}
+
+.shop-logo span { color: #ff4757; }
+
+.shop-menu span {
+  margin-left: 20px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #aaa;
+  cursor: pointer;
+}
+.shop-menu span:hover { color: #ff4757; }
+
+/* HERO */
+.shop-hero {
+  background-image: url('https://images.unsplash.com/photo-1539628399283-a63150db1a8c?q=80&w=1500');
+  background-size: cover;
+  background-position: center;
+  height: 65vh;
+}
+
+.hero-overlay {
+  background-color: rgba(0, 0, 0, 0.75);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.hero-content { color: white; max-width: 600px; }
+.hero-content h1 { font-size: 42px; margin: 15px 0; text-transform: uppercase; letter-spacing: -1px; }
+.hero-content p { font-size: 15px; margin-bottom: 25px; line-height: 1.6; color: #b3b3b3; }
+
+.hero-btn, .record-buy-btn {
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+.hero-btn:hover, .record-buy-btn:hover { background-color: white; color: black; }
+
+/* FEATURES */
+.shop-features { padding: 60px 40px; text-align: center; background-color: #0f0f0f; border-top: 1px solid #222; }
+.shop-features h2 { margin-bottom: 35px; color: white; font-size: 28px; text-transform: uppercase; }
+.features-grid { display: flex; gap: 20px; }
+.feature-box { flex: 1; background: #161616; padding: 30px; border: 1px solid #222; }
+.feature-box h3 { color: #ff4757; margin-bottom: 12px; }
+.feature-box p { color: #999; font-size: 14px; line-height: 1.5; }
+
+/* PRODUCTS SECTION */
+.shop-products-section { padding: 60px 40px; background-color: #131313; }
+.section-title { text-align: center; margin-bottom: 40px; }
+.section-title h2 { color: white; margin-bottom: 10px; text-transform: uppercase; }
+.section-title p { color: #666; }
+.shop-products-grid { display: flex; gap: 25px; flex-wrap: wrap; }
+
+/* REUSABLE MUSIC RECORD CARD STYLES */
+.music-record-card {
+  width: calc(25% - 19px);
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-cover-wrapper { 
+  width: 100%; 
+  height: 200px; 
+  position: relative;
+  background-color: #000;
+}
+.album-cover-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.8; }
+
+.vinyl-record-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  background-color: #1c1c1c;
+  border: 4px solid #ff4757;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+.record-card-info { padding: 20px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+.record-card-info h3 { color: white; font-size: 16px; margin-bottom: 10px; text-transform: uppercase; }
+.artist-name { font-size: 13px; color: #888; line-height: 1.5; margin-bottom: 15px; }
+.record-price { font-weight: bold; color: #ff4757; font-size: 18px; margin-bottom: 15px; }
+
+/* FOOTER */
+.shop-footer { background-color: #0a0a0a; color: #555; text-align: center; padding: 30px; font-size: 12px; border-top: 1px solid #1c1c1c; }
+
+/* PREVIEW SWITCHER DYNAMICS */
+.preview-window.tablet .shop-nav { flex-direction: column; gap: 10px; }
+.preview-window.tablet .features-grid { flex-direction: column; }
+.preview-window.tablet .music-record-card { width: calc(50% - 13px); }
+
+.preview-window.mobile .shop-nav { flex-direction: column; gap: 10px; }
+.preview-window.mobile .shop-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.preview-window.mobile .shop-menu span { margin: 0 5px; font-size: 11px; }
+.preview-window.mobile .hero-content h1 { font-size: 24px; }
+.preview-window.mobile .features-grid { flex-direction: column; }
+.preview-window.mobile .music-record-card { width: 100%; }
+
+.preview-bar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+  background: #f5f5f5;
+}
+
+.preview-bar button {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.preview-container.desktop {
+  width: 100%;
+}
+
+.preview-container.tablet {
+  width: 768px;
+  margin: auto;
+}
+
+.preview-container.mobile {
+  width: 375px;
+  margin: auto;
+}
+.preview-container {
+  border: 5px solid red;
+  transition: all 0.4s ease;
+}
+body {
+  display: flex;
+  justify-content: center;
+}
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
